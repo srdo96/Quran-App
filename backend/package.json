@@ -1,0 +1,27 @@
+{
+  "name": "quran-app-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Quran App backend: serves surahs, ayahs, and translation search from vendored quran-json data.",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "npm run fetch-data && tsc -p tsconfig.json",
+    "vercel-build": "npm run fetch-data && tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "fetch-data": "node scripts/fetch-quran-data.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.23",
+    "@types/node": "^22.10.7",
+    "tsx": "^4.20.3",
+    "typescript": "^5.7.3"
+  }
+}
